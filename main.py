@@ -1,7 +1,7 @@
 import cv2
 import time
 import hand_tracking_module as mht
-from gestures.volume_control_module import VolumeController
+from gestures.scroll_module import ScrollController
 
 wCam, hCam = 640, 480
 cap = cv2.VideoCapture(0)
@@ -10,7 +10,7 @@ cap.set(4, hCam)
 pTime = 0
 
 detector = mht.handDetector(min_detection_confidence=0.75)
-volCtrl = VolumeController()
+scrollCtrl = ScrollController()
 
 while True:
     success, img = cap.read()
@@ -20,8 +20,8 @@ while True:
     detector.findHands(img, draw=False)
     lmList = detector.findPosition(img, draw=False)
 
-    volCtrl.update(lmList)
-    img = volCtrl.draw(img, lmList)
+    scrollCtrl.update(lmList)
+    img = scrollCtrl.draw(img, lmList)
 
     cTime = time.time()
     fps = 1/(cTime-pTime)
