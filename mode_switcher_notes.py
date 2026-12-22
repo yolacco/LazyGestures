@@ -1,7 +1,7 @@
 import cv2
 import time
 import hand_tracking_module as htm
-from gestures.fingers_modess import fingersExtended
+from fingers_modess import fingersExtended
 
 holdHome = 0.7 
 holdSelect = 0.6 
