@@ -79,8 +79,6 @@ while True:
         x2, y2 = lmList[8][1], lmList[8][2]
 
         
-        
-        # CORRETTO: cv2.circle vuole (immagine, centro, RAGGIO, colore, spessore): mancava il raggio (15)
         #cv2.circle(img, (x1,y1), 15, (255,0,255), cv2.FILLED)
         #cv2.circle(img, (x2,y2), 15, (255,0,255), cv2.FILLED)
         #now lets draw a line between these two points
@@ -88,7 +86,6 @@ while True:
         #now, we need to get the center of this line, and we can do that with these:
         cx, cy = (x1+x2)//2, (y1+y2)//2
         #lets draw a circle also for the center of the line:
-        # CORRETTO: raggio mancante
         cv2.circle(img, (cx, cy), 2, (255, 0, 255))
         #now we need to know the length between these two points(the line) and we can adjust the volume with it
         #to do so we just use the math library:
@@ -109,7 +106,6 @@ while True:
 
         if ratio < minRatio:
             #just a stupid proof to see that when the length enter that treshold there is a button effect that recognizes the minimum we've 'set'
-            # CORRETTO: raggio mancante
             cv2.circle(img, (cx, cy), 2, (0, 255, 0),cv2.FILLED)
 
         if pinched and ratio_middle_thumb > pinchOff:
@@ -140,7 +136,6 @@ while True:
     cv2.rectangle(img, (50,150), (85, 400), (0, 255, 0), 2)
     #the idea is to create a static rectangle that is the border, and then another rectangle, with fill, whose height depends on vol
     #we need to convert the range again cause it needs to be adapted to the pixel (see VolBar)
-    # CORRETTO: usava vol (in dB, da -96 a 0) invece di volBar (in pixel, da 400 a 150)
     cv2.rectangle(img, (50,int(volBar)), (85, 400), (0, 255, 0), cv2.FILLED)
     #we can also add the percentage of the volume at the bottom: (see volp)
 
@@ -152,12 +147,10 @@ while True:
 
     cv2.putText(img, f'fps: {int(fps)}', (20, 70), cv2.FONT_HERSHEY_PLAIN, 1, (0, 255, 0), 3)
     cv2.imshow("Image", img)
-    # MODIFICATO: ora ESC chiude la finestra (prima il ciclo non si fermava mai)
     key = cv2.waitKey(1) & 0xFF
     if key == 27:
         break
 
-# NUOVO: pulizia finale
 detector.hands.close()
 cap.release()
 cv2.destroyAllWindows()
