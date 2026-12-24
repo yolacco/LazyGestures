@@ -1,7 +1,7 @@
 # Lazy Gestures
 
 **Are you the laziest person on earth? Me too!! Control your PC with one hand and a webcam.** Scroll pages, change the volume and control your videos without touching mouse or keyboard. Handy when you are cooking, eating, or just too lazy to reach for the desk.
-**Apart from jokes** it would really help me if you could answer this form (i am uploading it) and leave a feedback, i would really appreciate it and who knows, maybe i'll change stuff that you suggested and you could be mentioned in this beautiful repo ahah.
+**Apart from jokes** it would really help me if you could answer this form: (ITALIAN: https://docs.google.com/forms/d/e/1FAIpQLSck2n8TcM3aFVM01MWDaUJX-VBYj_8AQDDFWWqwe_11CrToQg/viewform?usp=dialog) ENG:https://docs.google.com/forms/d/e/1FAIpQLSf8We3hHaKY4tLCf3N-3eM8S9EtXpm43rKe-pt19dDzOxN9kg/viewform?usp=dialog; and leave a feedback, i would really appreciate it and who knows, maybe i'll change stuff that you suggested and you could be mentioned in this beautiful repo ahah.
 
 ![Lazy Gestures demo](assets/lazy_gestures_demo_v2.gif)
 
