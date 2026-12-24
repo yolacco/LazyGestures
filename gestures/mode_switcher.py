@@ -54,7 +54,7 @@ class ModeSwitcher():
 
     def draw(self, img):
         now = time.time()
-        cv2.putText(img, f'mode: {self.mode}', (20, 50), cv2.FONT_HERSHEY_PLAIN, 1, (0, 0, 255), 1)
+        cv2.putText(img, f'mode: {self.mode}', (20, 30), cv2.FONT_HERSHEY_PLAIN, 1, (0, 0, 255), 1)
 
         if self.candidate is not None:
             holdNeeded = self.holdHome if self.candidate == "home" else self.holdSelect

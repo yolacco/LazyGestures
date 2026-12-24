@@ -1,5 +1,6 @@
 import cv2
 import time
+import numpy as np
 import hand_tracking_module as mht
 from gestures.scroll_module import ScrollController
 from gestures.multimedial_actions_module import MediaController
@@ -21,6 +22,9 @@ switcher = ModeSwitcher(modes = {(1,0,0,0):"scroll", (1,1,0,0) : "volume", (1,1,
 scrollCtrl = ScrollController()
 volCtrl = VolumeController()
 mediaCtrl = MediaController()
+
+#demo mode: press d to turn it on/off. The webcam is never shown, just the hand skeleton on a black background
+demo = False
 
 
 
@@ -49,6 +53,15 @@ while True:
     volCtrl.update(active if mode == 'volume' else [])
     mediaCtrl.update(active if mode == 'media' else [])
 
+    #the hand has already been read from the real image, so from here on we can swap it with a black one
+    if demo:
+        img = np.zeros_like(img)
+        if len(lmList) != 0:
+            for start, end in detector.HAND_CONNECTIONS:
+                cv2.line(img, tuple(lmList[start][1:]), tuple(lmList[end][1:]), (0, 255, 0), 2)
+            for id, x, y in lmList:
+                cv2.circle(img, (x, y), 5, (0, 0, 255), cv2.FILLED)
+
     #we draw only the active mode of course
     if mode == 'scroll':
         img = scrollCtrl.draw(img, lmList)
@@ -62,11 +75,13 @@ while True:
     cTime = time.time()
     fps = 1/(cTime-pTime)
     pTime = cTime
-    cv2.putText(img, f'fps: {int(fps)}', (20, 70), cv2.FONT_HERSHEY_PLAIN, 1, (0, 255, 0), 3)
+    cv2.putText(img, f'fps: {int(fps)}', (img.shape[1] - 90, 30), cv2.FONT_HERSHEY_PLAIN, 1, (0, 255, 0), 1)
     cv2.imshow("Image", img)
     key = cv2.waitKey(1) & 0xFF
     if key == 27:
         break
+    if key == ord('d'):
+        demo = not demo
 
 detector.hands.close()
 cap.release()
